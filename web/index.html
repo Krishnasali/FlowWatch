@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traffic monitor · FlowWatch</title><link rel="stylesheet" href="style.css">
+</head><body>
+<header><nav>
+<div class="brand"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5M6 12h12m-4-4 4 4-4 4"/></svg>FlowWatch</div>
+<span class="meta">Local workspace</span></nav></header>
+<main>
+<div class="row intro"><div><div class="eyebrow">Computer vision</div><h1>Traffic monitor</h1></div>
+<div class="actions"><button id="demo">Demo</button><button id="camera">Webcam</button><button id="open" class="primary">＋ Open video</button><input id="file" type="file" accept="video/*" hidden></div></div>
+<div id="error" role="alert"></div>
+<div class="metrics">
+<div class="metric"><small>Crossings</small><b id="m0">–</b></div>
+<div class="metric"><small>Eastbound →</small><b id="m1">–</b></div>
+<div class="metric"><small>Westbound ←</small><b id="m2">–</b></div>
+<div class="metric"><small>Active tracks</small><b id="m3">–</b></div>
+</div>
+<div class="grid">
+<section class="panel">
+<div class="bar"><h2 id="source">Junction 01 · Synthetic traffic</h2><span class="tag" id="status">Running</span></div>
+<canvas id="screen" width="960" height="540" aria-label="Traffic with motion boxes and a vertical counting line"></canvas>
+<div class="bar"><div class="actions"><button id="pause">Pause</button><button id="reset">Reset counts</button></div><span class="meta" id="clock">00:00</span></div>
+</section>
+<div class="stack">
+<section class="panel"><div class="bar"><h2>Detector settings</h2><span class="tag">RGB</span></div>
+<div class="pad">
+<label class="row" for="line">Counting line <output id="l"></output></label>
+<input id="line" type="range" min="10" max="90" value="50">
+<p>Moving the line starts a new count.</p><hr>
+<label class="row" for="threshold">Color difference <output id="t"></output></label>
+<input id="threshold" type="range" min="8" max="100" value="36">
+<p>Raise this to ignore small lighting changes.</p><hr>
+<label class="row" for="area">Minimum area <output id="a"></output></label>
+<input id="area" type="range" min="8" max="550" value="60">
+<p>Measured on the 240 × 135 analysis frame.</p>
+</div></section>
+<section class="panel"><div class="bar"><h2>Crossing log</h2><button id="export">↓ CSV</button></div>
+<div class="scroll"><table><thead><tr><th>Time</th><th>ID</th><th>Travel</th></tr></thead><tbody id="events"></tbody></table></div>
+</section></div></div>
+<footer>Use a stationary camera with permission. Frames stay in this browser. East means right on screen and west means left.</footer>
+</main><video id="video" muted playsinline hidden></video>
+<script src="tracker.js"></script><script src="ui.js"></script></body></html>
